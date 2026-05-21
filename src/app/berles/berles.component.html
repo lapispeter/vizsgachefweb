@@ -1,0 +1,159 @@
+<section class="berles-section">
+
+  <div class="container py-4">
+
+    <h1 class="page-title mb-4">
+      Séf Bérlés
+    </h1>
+
+    <div class="booking-form mb-5">
+
+      <ngb-datepicker
+        (dateSelect)="onDateSelection($event)"
+        [displayMonths]="1"
+        [dayTemplate]="dayTemplate"
+        navigation="select"
+        outsideDays="hidden">
+      </ngb-datepicker>
+
+      <ng-template
+        #dayTemplate
+        let-date
+        let-focused="focused">
+
+        <span
+          class="custom-day"
+          [class.focused]="focused"
+          [class.range]="isRange(date)"
+          [class.faded]="isHovered(date) || isInside(date)"
+          [class.unavailable]="isUnavailable(date)"
+          (mouseenter)="hoveredDate = date"
+          (mouseleave)="hoveredDate = null">
+
+          {{ date.day }}
+
+        </span>
+
+      </ng-template>
+
+      <div class="selected-dates mt-3 mb-3">
+
+        <p class="mb-1">
+          <strong>Kezdő dátum:</strong>
+          {{ formatDate(fromDate) }}
+        </p>
+
+        <p class="mb-1">
+          <strong>Záró dátum:</strong>
+          {{ formatDate(toDate) }}
+        </p>
+
+      </div>
+
+      @if (selectedChef) {
+
+        <div class="alert alert-info mt-3">
+          Kiválasztott séf:
+          <strong>{{ selectedChef.name }}</strong>
+        </div>
+
+      }
+
+      <button
+        type="button"
+        class="btn btn-outline-secondary btn-sm me-2"
+        (click)="resetDates()">
+
+        Dátumok törlése
+
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-success btn-sm"
+        (click)="submitBooking()">
+
+        Foglalás elküldése
+
+      </button>
+
+      @if (successMessage) {
+
+        <div class="alert alert-success mt-3">
+          {{ successMessage }}
+        </div>
+
+      }
+
+      @if (errorMessage) {
+
+        <div class="alert alert-danger mt-3">
+          {{ errorMessage }}
+        </div>
+
+      }
+
+    </div>
+
+    <div class="row g-4">
+
+      @for (chef of filteredChefs; track chef.id) {
+
+        <div class="col-12 col-sm-6 col-lg-3">
+
+          <div class="card chef-card h-100">
+
+            <img
+              [src]="chef.image"
+              class="card-img-top chef-image"
+              [alt]="chef.name">
+
+            <div class="card-body">
+
+              <h5 class="card-title">
+                {{ chef.name }}
+              </h5>
+
+              <p class="small mb-2">
+                <strong>Konyha Típus:</strong>
+                {{ chef.cuisine }}
+              </p>
+
+              <p class="small description">
+                Tapasztalt privát séf különleges rendezvényekhez és vacsorákhoz.
+              </p>
+
+              <p class="small">
+                Alap Díj: {{ chef.dailyRate + 70 }} €
+              </p>
+
+              <p class="small">
+                Napi díj: {{ chef.dailyRate }} €/nap
+              </p>
+
+            </div>
+
+            <div class="card-footer bg-light">
+
+              <button
+                type="button"
+                class="btn btn-success btn-sm"
+                (click)="selectChef(chef)">
+
+                Lefoglalom
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>

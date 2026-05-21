@@ -1,0 +1,25 @@
+{
+  "chefs": [
+    {
+      "id": 1,
+      "name": "Marco Rossi",
+      "cuisine": "Italian",
+      "dailyRate": 180,
+      "image": "images/catering.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Aiko Tanaka",
+      "cuisine": "Japanese",
+      "dailyRate": 220,
+      "image": "images/grazing.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Pierre Dubois",
+      "cuisine": "French",
+      "dailyRate": 200,
+      "image": "images/voucher.jpg"
+    }
+  ]
+}

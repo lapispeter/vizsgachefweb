@@ -1,0 +1,13 @@
+.navbar-brand {
+    color: rgb(114, 221, 120) !important;
+}
+
+.btn-success {
+    background-color: rgb(114, 221, 120);
+    border: none;
+    color: black;
+}
+
+.btn-success:hover {
+    background-color: rgb(95, 201, 101);
+}

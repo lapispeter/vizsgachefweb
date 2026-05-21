@@ -1,0 +1,107 @@
+.berles-section {
+    min-height: 100vh;
+    background-color: white;
+    padding-bottom: 50px;
+}
+
+.page-title {
+    font-size: 3rem;
+    font-weight: 300;
+    color: #222;
+}
+
+.booking-form {
+    max-width: 360px;
+    margin-bottom: 50px;
+}
+
+/* ===== NAPTÁR ===== */
+
+.custom-day {
+    text-align: center;
+    padding: 0.185rem 0.25rem;
+
+    display: inline-block;
+
+    height: 2rem;
+    width: 2rem;
+
+    border-radius: 0.25rem;
+
+    cursor: pointer;
+}
+
+.custom-day.focused {
+    background-color: #e6e6e6;
+}
+
+.custom-day.range {
+    background-color: rgb(114, 221, 120);
+    color: black;
+    font-weight: bold;
+}
+
+.custom-day.faded {
+    background-color: rgba(114, 221, 120, 0.35);
+}
+
+.custom-day.unavailable {
+    color: #bbb;
+    background-color: #f5f5f5;
+}
+
+/* ===== DÁTUM KIJELZÉS ===== */
+
+.selected-dates {
+    font-size: 0.95rem;
+}
+
+/* ===== SÉF KÁRTYÁK ===== */
+
+.chef-card {
+    border-radius: 8px;
+    overflow: hidden;
+
+    transition: 0.2s ease-in-out;
+}
+
+.chef-card:hover {
+    transform: translateY(-5px);
+}
+
+.chef-image {
+    height: 150px;
+    object-fit: cover;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.description {
+    min-height: 70px;
+}
+
+/* ===== GOMBOK ===== */
+
+.btn-success {
+    background-color: rgb(114, 221, 120);
+    border: none;
+    color: white;
+    font-weight: 600;
+}
+
+.btn-success:hover {
+    background-color: rgb(95, 201, 101);
+}
+
+.btn-outline-secondary {
+    font-weight: 600;
+}
+
+/* ===== ALERT ===== */
+
+.alert {
+    font-size: 0.95rem;
+}
